@@ -10,14 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
-      - name: Accept Android SDK licenses
+      - name: Check SDK & Gradle
         run: |
-          yes | sdkmanager --licenses || true
-          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_HOME=${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          ls -la "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" || true
+          which gradle || true
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4

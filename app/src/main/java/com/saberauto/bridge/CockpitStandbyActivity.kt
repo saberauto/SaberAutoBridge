@@ -1,89 +1,143 @@
-package com.saberauto.bridge
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/standbyRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#05070A">
 
-import android.app.Activity
-import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.view.View
-import android.view.WindowManager
-import android.widget.ImageView
-import android.widget.TextView
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+    <ImageView
+        android:id="@+id/standbyBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_cockpit_standby"
+        android:contentDescription="Standby cockpit background" />
 
-class CockpitStandbyActivity : Activity() {
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#40000000" />
 
-    private val handler = Handler(Looper.getMainLooper())
-    private val clockRunnable = object : Runnable {
-        override fun run() {
-            updateClock()
-            handler.postDelayed(this, 1000L)
-        }
-    }
+    <!-- المحتوى الأوسط داخل الإطار الفارغ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingHorizontal="96dp"
+        android:paddingTop="72dp"
+        android:paddingBottom="96dp">
 
-    private lateinit var clockText: TextView
-    private lateinit var dateText: TextView
-    private lateinit var wakeHint: View
+        <TextView
+            android:id="@+id/tvClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--:--"
+            android:textColor="#FFFFFF"
+            android:textSize="54sp"
+            android:textStyle="bold" />
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="---"
+            android:textColor="#B8C8DC"
+            android:textSize="18sp" />
 
-        window.addFlags(
-            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
-                WindowManager.LayoutParams.FLAG_FULLSCREEN
-        )
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="#80101824"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="12dp">
 
-        setContentView(R.layout.activity_cockpit_standby)
+            <TextView
+                android:id="@+id/tvVin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="VIN: --"
+                android:textColor="#EAF2FC"
+                android:textSize="13sp" />
 
-        val bgView = findViewById<ImageView>(R.id.standbyBg)
-        val rootView = findViewById<View>(R.id.standbyRoot)
-        clockText = findViewById(R.id.standbyClock)
-        dateText = findViewById(R.id.standbyDate)
-        wakeHint = findViewById(R.id.standbyWakeHint)
+            <TextView
+                android:id="@+id/tvMcu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="MCU: --"
+                android:textColor="#EAF2FC"
+                android:textSize="13sp" />
 
-        bgView.setImageResource(R.drawable.bg_cockpit_standby)
+            <TextView
+                android:id="@+id/tvPowerMode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="PWR: --"
+                android:textColor="#EAF2FC"
+                android:textSize="13sp" />
+        </LinearLayout>
 
-        rootView.setOnClickListener { finish() }
-    }
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#66101824"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="10dp">
 
-    override fun onResume() {
-        super.onResume()
-        handler.post(clockRunnable)
-        startWakeHintPulse()
-    }
+            <TextView
+                android:id="@+id/tvSpeed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="SPD: --"
+                android:textColor="#9DB0C9"
+                android:textSize="14sp" />
 
-    override fun onPause() {
-        super.onPause()
-        handler.removeCallbacks(clockRunnable)
-        wakeHint.animate().cancel()
-    }
+            <TextView
+                android:id="@+id/tvGear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="GEAR: --"
+                android:textColor="#9DB0C9"
+                android:textSize="14sp" />
 
-    private fun startWakeHintPulse() {
-        wakeHint.animate()
-            .translationY(-10f)
-            .alpha(0.65f)
-            .setDuration(900L)
-            .withEndAction {
-                if (!isFinishing) {
-                    wakeHint.animate()
-                        .translationY(0f)
-                        .alpha(1f)
-                        .setDuration(900L)
-                        .withEndAction {
-                            if (!isFinishing) startWakeHintPulse()
-                        }
-                        .start()
-                }
-            }
-            .start()
-    }
+            <TextView
+                android:id="@+id/tvFuel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="FUEL: --"
+                android:textColor="#9DB0C9"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
 
-    private fun updateClock() {
-        val now = Date()
-        clockText.text = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
-        dateText.text = SimpleDateFormat("EEEE dd MMMM yyyy", Locale.getDefault())
-            .format(now)
-            .uppercase(Locale.getDefault())
-    }
-}
+    <!-- زر التبديل في الزاوية السفلية اليمنى بعيداً عن أيقونة اللمس -->
+    <Button
+        android:id="@+id/btnSwitchLauncher"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="20dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="10dp"
+        android:text="Coolray Dash"
+        android:textAllCaps="false" />
+
+</FrameLayout>

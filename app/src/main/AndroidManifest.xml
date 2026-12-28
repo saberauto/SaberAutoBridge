@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.INTERNET" />
-
     <application
         android:allowBackup="true"
         android:label="SaberAutoBridge"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
         <activity
             android:name=".MainActivity"
@@ -22,17 +19,10 @@
         <activity
             android:name=".CockpitStandbyActivity"
             android:exported="false"
+            android:launchMode="singleTop"
             android:screenOrientation="landscape"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
-        <receiver
-            android:name=".SteeringKeyReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ecarx.intent.action.ECARX_KEY_RVOICEASSIST_EVENT" />
-                <action android:name="action_steering_wheel_controller_event" />
-            </intent-filter>
-        </receiver>
     </application>
 
 </manifest>

@@ -14,13 +14,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Check SDK & Gradle
+      - name: Setup Gradle Wrapper 8.7
         run: |
-          echo "ANDROID_HOME=${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          ls -la "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" || true
-          which gradle || true
+          gradle wrapper --gradle-version 8.7 --distribution-type bin
+          chmod +x ./gradlew
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: SaberAutoBridge-debug-apk

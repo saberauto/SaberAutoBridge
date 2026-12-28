@@ -19,6 +19,20 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".CockpitStandbyActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+
+        <receiver
+            android:name=".SteeringKeyReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="ecarx.intent.action.ECARX_KEY_RVOICEASSIST_EVENT" />
+                <action android:name="action_steering_wheel_controller_event" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

@@ -10,46 +10,134 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
+        android:src="@drawable/bg_cockpit_standby"
         android:contentDescription="Standby cockpit background" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#4D000000" />
+        android:background="#40000000" />
 
+    <!-- المحتوى الأوسط داخل الإطار الفارغ -->
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
         android:gravity="center"
-        android:orientation="vertical">
+        android:paddingHorizontal="96dp"
+        android:paddingTop="72dp"
+        android:paddingBottom="96dp">
 
         <TextView
-            android:id="@+id/standbyClock"
+            android:id="@+id/tvClock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="10:01"
-            android:textColor="#F4F7FA"
-            android:textSize="76sp"
+            android:text="--:--"
+            android:textColor="#FFFFFF"
+            android:textSize="54sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/standbyDate"
+            android:id="@+id/tvDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="LUNDI 28 DÉCEMBRE 2026"
-            android:textColor="#B8C4D0"
+            android:layout_marginTop="4dp"
+            android:text="---"
+            android:textColor="#B8C8DC"
             android:textSize="18sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="#80101824"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvVin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="VIN: --"
+                android:textColor="#EAF2FC"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvMcu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="MCU: --"
+                android:textColor="#EAF2FC"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvPowerMode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="PWR: --"
+                android:textColor="#EAF2FC"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#66101824"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/tvSpeed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="SPD: --"
+                android:textColor="#9DB0C9"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvGear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="GEAR: --"
+                android:textColor="#9DB0C9"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvFuel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="FUEL: --"
+                android:textColor="#9DB0C9"
+                android:textSize="14sp" />
+        </LinearLayout>
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/standbyWakeHint"
+    <!-- زر التبديل في الزاوية السفلية اليمنى بعيداً عن أيقونة اللمس -->
+    <Button
+        android:id="@+id/btnSwitchLauncher"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="22dp"
-        android:text="TOUCH SCREEN TO WAKE | APPUYER POUR RÉVEILLER"
-        android:textColor="#DCE6F0"
-        android:textSize="14sp" />
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="20dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="10dp"
+        android:text="Coolray Dash"
+        android:textAllCaps="false" />
+
 </FrameLayout>
